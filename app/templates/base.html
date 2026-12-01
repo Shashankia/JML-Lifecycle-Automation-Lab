@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}JML Lifecycle{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+{% if current_user.is_authenticated %}
+<div class="shell">
+  <aside class="sidebar">
+    <p class="brand">JML Lifecycle</p>
+    <p class="brand-sub">Identity automation lab</p>
+    <nav class="nav">
+      {% if current_user.role in ['admin', 'operator'] %}
+        <a href="{{ url_for('admin.dashboard') }}">Admin</a>
+      {% endif %}
+      {% if current_user.role in ['hr', 'admin'] %}
+        <a href="{{ url_for('hr.dashboard') }}">HR</a>
+        <a href="{{ url_for('jml.joiner') }}">Joiner</a>
+        <a href="{{ url_for('jml.mover') }}">Mover</a>
+        <a href="{{ url_for('jml.leaver') }}">Leaver</a>
+      {% endif %}
+      {% if current_user.role in ['approver', 'admin'] %}
+        <a href="{{ url_for('approvals.queue') }}">Approvals</a>
+      {% endif %}
+      <a href="{{ url_for('employees.list_employees') }}">Employees</a>
+      <a href="{{ url_for('jml.request_list') }}">Requests</a>
+      {% if current_user.role in ['admin', 'hr', 'operator'] %}
+        <a href="{{ url_for('reports.index') }}">Reports</a>
+        <a href="{{ url_for('audit.list_events') }}">Audit</a>
+      {% endif %}
+      {% if current_user.role == 'admin' %}
+        <a href="{{ url_for('admin.catalog') }}">Access catalog</a>
+      {% endif %}
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div></div>
+      <div class="user-chip">
+        {{ current_user.full_name }} · {{ current_user.role }}
+        <form class="inline-form" method="post" action="{{ url_for('auth.logout') }}" style="margin-left:0.6rem;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn secondary" style="padding:0.2rem 0.6rem;font-size:0.8rem;">Logout</button>
+        </form>
+      </div>
+    </div>
+    <div class="flash-wrap">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+    </div>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% else %}
+  {% block auth_content %}{% endblock %}
+{% endif %}
+</body>
+</html>

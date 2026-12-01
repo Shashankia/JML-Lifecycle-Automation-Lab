@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Reports · JML Lifecycle{% endblock %}
+{% block content %}
+<h1>Reports</h1>
+<p class="lead">Completed lifecycle volume and request status breakdown.</p>
+<div class="grid">
+  <div class="stat"><div class="label">Joiners completed</div><div class="value">{{ totals.joiner }}</div></div>
+  <div class="stat"><div class="label">Movers completed</div><div class="value">{{ totals.mover }}</div></div>
+  <div class="stat"><div class="label">Leavers completed</div><div class="value">{{ totals.leaver }}</div></div>
+  <div class="stat"><div class="label">Pending / failed</div><div class="value">{{ totals.pending }} / {{ totals.failed }}</div></div>
+</div>
+<div class="panel">
+  <h2>Status matrix</h2>
+  <table>
+    <thead><tr><th>Type</th><th>Status</th><th>Count</th></tr></thead>
+    <tbody>
+    {% for request_type, status, count in rows %}
+      <tr><td>{{ request_type }}</td><td>{{ status }}</td><td>{{ count }}</td></tr>
+    {% else %}
+      <tr><td colspan="3">No data yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

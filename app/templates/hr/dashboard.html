@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}HR · JML Lifecycle{% endblock %}
+{% block content %}
+<h1>HR dashboard</h1>
+<p class="lead">Employee lifecycle status and open JML requests.</p>
+<div class="grid">
+  <div class="stat"><div class="label">Pending</div><div class="value">{{ status_counts.pending }}</div></div>
+  <div class="stat"><div class="label">Active</div><div class="value">{{ status_counts.active }}</div></div>
+  <div class="stat"><div class="label">Terminated</div><div class="value">{{ status_counts.terminated }}</div></div>
+</div>
+<div class="actions" style="margin-bottom:1rem;">
+  <a class="btn" href="{{ url_for('jml.joiner') }}">New joiner</a>
+  <a class="btn secondary" href="{{ url_for('jml.mover') }}">New mover</a>
+  <a class="btn secondary" href="{{ url_for('jml.leaver') }}">New leaver</a>
+</div>
+<div class="panel">
+  <h2>Open requests</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Type</th><th>Status</th><th>Employee</th><th></th></tr></thead>
+    <tbody>
+    {% for req in open_requests %}
+      <tr>
+        <td>#{{ req.id }}</td>
+        <td>{{ req.request_type }}</td>
+        <td><span class="badge warn">{{ req.status }}</span></td>
+        <td>{% if req.employee %}{{ req.employee.full_name }}{% else %}—{% endif %}</td>
+        <td><a href="{{ url_for('jml.request_detail', request_id=req.id) }}">Open</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5">No open requests.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

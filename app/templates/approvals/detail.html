@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Approve #{{ req.id }} · JML Lifecycle{% endblock %}
+{% block content %}
+<h1>Review request #{{ req.id }}</h1>
+<p class="lead">{{ req.request_type|capitalize }} · <span class="badge">{{ req.status }}</span></p>
+<div class="panel">
+  <p><strong>Employee:</strong> {% if req.employee %}{{ req.employee.full_name }} ({{ req.employee.employee_number }}){% else %}—{% endif %}</p>
+  <p><strong>Requested by:</strong> {{ req.requested_by.full_name if req.requested_by else '—' }}</p>
+  <p><strong>Reason:</strong> {{ req.reason or '—' }}</p>
+</div>
+{% if access_preview %}
+<div class="panel">
+  <h2>Proposed joiner access</h2>
+  <table>
+    <thead><tr><th>App</th><th>Name</th><th>Level</th><th>Sensitivity</th></tr></thead>
+    <tbody>
+    {% for item in access_preview %}
+      <tr>
+        <td>{{ item.code }}</td>
+        <td>{{ item.name }}</td>
+        <td>{{ item.level }}</td>
+        <td><span class="badge {% if item.sensitivity == 'privileged' %}warn{% else %}ok{% endif %}">{{ item.sensitivity }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% if mover_diff %}
+<div class="panel">
+  <h2>Mover access impact</h2>
+  <p><strong>Revoke app IDs:</strong> {{ mover_diff.revoke or 'none' }}</p>
+  <p><strong>Grant app IDs:</strong> {{ mover_diff.grant or 'none' }}</p>
+  <p><strong>Keep app IDs:</strong> {{ mover_diff.keep or 'none' }}</p>
+  <table>
+    <thead><tr><th>Change</th><th>Application</th></tr></thead>
+    <tbody>
+    {% for app_id in mover_diff.revoke %}
+      <tr><td><span class="badge danger">revoke</span></td><td>{{ applications[app_id].code }} — {{ applications[app_id].name }}</td></tr>
+    {% endfor %}
+    {% for app_id in mover_diff.grant %}
+      <tr><td><span class="badge ok">grant</span></td><td>{{ applications[app_id].code }} — {{ applications[app_id].name }}</td></tr>
+    {% endfor %}
+    {% for app_id in mover_diff.keep %}
+      <tr><td><span class="badge info">keep</span></td><td>{{ applications[app_id].code }} — {{ applications[app_id].name }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% if req.status == 'pending_approval' %}
+<div class="panel">
+  <h2>Decision</h2>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <label>{{ form.decision.label.text }}</label>{{ form.decision() }}
+    <label>{{ form.comments.label.text }}</label>{{ form.comments(rows=3) }}
+    <div class="form-actions">{{ form.submit() }}</div>
+  </form>
+</div>
+{% else %}
+<div class="panel">
+  <p>This request is no longer pending. <a href="{{ url_for('jml.request_detail', request_id=req.id) }}">View request detail</a></p>
+</div>
+{% endif %}
+{% endblock %}

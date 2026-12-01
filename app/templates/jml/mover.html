@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Mover · JML Lifecycle{% endblock %}
+{% block content %}
+<h1>Mover request</h1>
+<p class="lead">Transfer department/role. Old-only access is revoked before new access is granted.</p>
+<div class="panel">
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <label>{{ form.employee_id.label.text }}</label>{{ form.employee_id() }}
+    <label>{{ form.to_department_id.label.text }}</label>{{ form.to_department_id() }}
+    <label>{{ form.to_job_role_id.label.text }}</label>{{ form.to_job_role_id() }}
+    <label>{{ form.effective_date.label.text }}</label>{{ form.effective_date() }}
+    <label>{{ form.assigned_approver_user_id.label.text }}</label>{{ form.assigned_approver_user_id() }}
+    <label>{{ form.reason.label.text }}</label>{{ form.reason(rows=3) }}
+    <div class="form-actions">{{ form.submit() }}</div>
+  </form>
+</div>
+{% endblock %}

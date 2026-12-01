@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ employee.full_name }} · JML Lifecycle{% endblock %}
+{% block content %}
+<h1>{{ employee.full_name }}</h1>
+<p class="lead">{{ employee.employee_number }} · {{ employee.work_email }}</p>
+<div class="panel">
+  <p><strong>Department:</strong> {{ employee.department.name }}</p>
+  <p><strong>Job role:</strong> {{ employee.job_role.name }}</p>
+  <p><strong>Status:</strong> <span class="badge">{{ employee.employment_status }}</span></p>
+  <p><strong>Hire date:</strong> {{ employee.hire_date or '—' }}</p>
+  <p><strong>Termination date:</strong> {{ employee.termination_date or '—' }}</p>
+  {% if employee.identity_account %}
+    <p><strong>Identity account:</strong> {{ employee.identity_account.username }}
+      (<span class="badge">{{ employee.identity_account.account_status }}</span>)</p>
+  {% else %}
+    <p class="muted">No simulated identity account yet.</p>
+  {% endif %}
+</div>
+<div class="panel">
+  <h2>Entitlements</h2>
+  <table>
+    <thead><tr><th>Application</th><th>Level</th><th>Status</th><th>Granted</th><th>Revoked</th></tr></thead>
+    <tbody>
+    {% for ent in entitlements %}
+      <tr>
+        <td>{{ ent.application.code }} — {{ ent.application.name }}</td>
+        <td>{{ ent.access_level }}</td>
+        <td><span class="badge {% if ent.status == 'active' %}ok{% else %}danger{% endif %}">{{ ent.status }}</span></td>
+        <td>{{ ent.granted_at }}</td>
+        <td>{{ ent.revoked_at or '—' }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5">No entitlements.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

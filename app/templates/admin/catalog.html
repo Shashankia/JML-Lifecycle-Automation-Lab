@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Access catalog · JML Lifecycle{% endblock %}
+{% block content %}
+<h1>Access catalog</h1>
+<p class="lead">Departments, applications, and access packages used by JML automation.</p>
+<div class="panel">
+  <h2>Departments</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Name</th><th>Description</th></tr></thead>
+    <tbody>
+    {% for d in departments %}
+      <tr><td>{{ d.code }}</td><td>{{ d.name }}</td><td>{{ d.description or '—' }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="panel">
+  <h2>Applications</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Name</th><th>Sensitivity</th></tr></thead>
+    <tbody>
+    {% for a in applications %}
+      <tr>
+        <td>{{ a.code }}</td>
+        <td>{{ a.name }}</td>
+        <td><span class="badge {% if a.sensitivity == 'privileged' %}warn{% else %}ok{% endif %}">{{ a.sensitivity }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="panel">
+  <h2>Access packages</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Name</th><th>Apps</th></tr></thead>
+    <tbody>
+    {% for p in packages %}
+      <tr>
+        <td>{{ p.code }}</td>
+        <td>{{ p.name }}</td>
+        <td>{% for item in p.items %}{{ item.application.code }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

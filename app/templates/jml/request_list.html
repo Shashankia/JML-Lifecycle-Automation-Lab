@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Requests · JML Lifecycle{% endblock %}
+{% block content %}
+<h1>JML requests</h1>
+<p class="lead">All joiner, mover, and leaver tickets.</p>
+<div class="panel">
+  <table>
+    <thead><tr><th>ID</th><th>Type</th><th>Status</th><th>Employee</th><th>Created</th><th></th></tr></thead>
+    <tbody>
+    {% for req in requests %}
+      <tr>
+        <td>#{{ req.id }}</td>
+        <td>{{ req.request_type }}</td>
+        <td><span class="badge">{{ req.status }}</span></td>
+        <td>{% if req.employee %}{{ req.employee.employee_number }} — {{ req.employee.full_name }}{% else %}—{% endif %}</td>
+        <td>{{ req.created_at }}</td>
+        <td><a href="{{ url_for('jml.request_detail', request_id=req.id) }}">Open</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6">No requests yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

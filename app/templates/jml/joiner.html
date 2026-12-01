@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Joiner · JML Lifecycle{% endblock %}
+{% block content %}
+<h1>Joiner request</h1>
+<p class="lead">Register a new employee. Access is provisioned only after approval.</p>
+<div class="panel">
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <label>{{ form.employee_number.label.text }}</label>{{ form.employee_number() }}
+    <label>{{ form.first_name.label.text }}</label>{{ form.first_name() }}
+    <label>{{ form.last_name.label.text }}</label>{{ form.last_name() }}
+    <label>{{ form.work_email.label.text }}</label>{{ form.work_email() }}
+    <label>{{ form.department_id.label.text }}</label>{{ form.department_id() }}
+    <label>{{ form.job_role_id.label.text }}</label>{{ form.job_role_id() }}
+    <label>{{ form.hire_date.label.text }}</label>{{ form.hire_date() }}
+    <label>{{ form.assigned_approver_user_id.label.text }}</label>{{ form.assigned_approver_user_id() }}
+    <label>{{ form.reason.label.text }}</label>{{ form.reason(rows=3) }}
+    <div class="form-actions">{{ form.submit() }}</div>
+  </form>
+</div>
+{% endblock %}

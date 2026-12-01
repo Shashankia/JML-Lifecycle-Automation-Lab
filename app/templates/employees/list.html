@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Employees · JML Lifecycle{% endblock %}
+{% block content %}
+<h1>Employees</h1>
+<p class="lead">Workforce records managed by Joiner / Mover / Leaver workflows.</p>
+<div class="panel">
+  <table>
+    <thead>
+      <tr><th>Number</th><th>Name</th><th>Department</th><th>Role</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for e in employees %}
+      <tr>
+        <td>{{ e.employee_number }}</td>
+        <td>{{ e.full_name }}</td>
+        <td>{{ e.department.code }}</td>
+        <td>{{ e.job_role.code }}</td>
+        <td><span class="badge {% if e.employment_status == 'active' %}ok{% elif e.employment_status == 'terminated' %}danger{% else %}warn{% endif %}">{{ e.employment_status }}</span></td>
+        <td><a href="{{ url_for('employees.detail', employee_id=e.id) }}">View</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6">No employees yet. Create a joiner request from HR.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

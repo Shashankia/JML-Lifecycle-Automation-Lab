@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Sign in · JML Lifecycle{% endblock %}
+{% block auth_content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>JML Lifecycle</h1>
+    <p class="lead">Automated Identity Lifecycle Management (Joiner / Mover / Leaver)</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <label>{{ form.username.label.text }}</label>
+      {{ form.username() }}
+      <label>{{ form.password.label.text }}</label>
+      {{ form.password() }}
+      <div class="form-actions">{{ form.submit() }}</div>
+    </form>
+    <p class="muted" style="margin-top:1.25rem;font-size:0.85rem;">
+      Lab users: admin / hr.user / approver / operator<br>
+      Passwords are listed in README (local demo only).
+    </p>
+  </div>
+</div>
+{% endblock %}

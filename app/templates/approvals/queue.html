@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Approvals · JML Lifecycle{% endblock %}
+{% block content %}
+<h1>Approval queue</h1>
+<p class="lead">Requests waiting for an approve/reject decision.</p>
+<div class="panel">
+  <table>
+    <thead><tr><th>ID</th><th>Type</th><th>Employee</th><th>Requested by</th><th>Created</th><th></th></tr></thead>
+    <tbody>
+    {% for req in pending %}
+      <tr>
+        <td>#{{ req.id }}</td>
+        <td>{{ req.request_type }}</td>
+        <td>{% if req.employee %}{{ req.employee.full_name }}{% else %}—{% endif %}</td>
+        <td>{{ req.requested_by.full_name if req.requested_by else '—' }}</td>
+        <td>{{ req.created_at }}</td>
+        <td><a href="{{ url_for('approvals.detail', request_id=req.id) }}">Review</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6">Queue is empty.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

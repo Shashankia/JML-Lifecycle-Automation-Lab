@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Leaver · JML Lifecycle{% endblock %}
+{% block content %}
+<h1>Leaver request</h1>
+<p class="lead">Offboard an employee. Approval disables the account and revokes all access.</p>
+<div class="panel">
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <label>{{ form.employee_id.label.text }}</label>{{ form.employee_id() }}
+    <label>{{ form.last_working_day.label.text }}</label>{{ form.last_working_day() }}
+    <label>{{ form.assigned_approver_user_id.label.text }}</label>{{ form.assigned_approver_user_id() }}
+    <label>{{ form.reason.label.text }}</label>{{ form.reason(rows=3) }}
+    <div class="form-actions">{{ form.submit() }}</div>
+  </form>
+</div>
+{% endblock %}

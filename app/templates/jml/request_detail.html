@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Request #{{ req.id }} · JML Lifecycle{% endblock %}
+{% block content %}
+<h1>Request #{{ req.id }}</h1>
+<p class="lead">{{ req.request_type|capitalize }} · <span class="badge info">{{ req.status }}</span></p>
+<div class="panel">
+  <p><strong>Employee:</strong>
+    {% if req.employee %}
+      <a href="{{ url_for('employees.detail', employee_id=req.employee.id) }}">{{ req.employee.full_name }}</a>
+    {% else %}—{% endif %}
+  </p>
+  <p><strong>Requested by:</strong> {{ req.requested_by.full_name if req.requested_by else '—' }}</p>
+  <p><strong>Reason:</strong> {{ req.reason or '—' }}</p>
+  <p><strong>Effective date:</strong> {{ req.effective_date or '—' }}</p>
+  {% if req.request_type == 'mover' %}
+    <p><strong>From:</strong> {{ req.from_department.code if req.from_department else '—' }} / {{ req.from_job_role.code if req.from_job_role else '—' }}</p>
+    <p><strong>To:</strong> {{ req.to_department.code if req.to_department else '—' }} / {{ req.to_job_role.code if req.to_job_role else '—' }}</p>
+  {% endif %}
+  {% if req.status == 'pending_approval' and current_user.role in ['approver', 'admin'] %}
+    <p><a class="btn" href="{{ url_for('approvals.detail', request_id=req.id) }}">Review &amp; decide</a></p>
+  {% endif %}
+</div>
+{% if mover_diff %}
+<div class="panel">
+  <h2>Access diff</h2>
+  <p><strong>Revoke:</strong> {{ mover_diff.revoke or 'none' }}</p>
+  <p><strong>Grant:</strong> {{ mover_diff.grant or 'none' }}</p>
+  <p><strong>Keep:</strong> {{ mover_diff.keep or 'none' }}</p>
+</div>
+{% endif %}
+<div class="panel">
+  <h2>Provisioning tasks</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Type</th><th>Status</th><th>Message</th></tr></thead>
+    <tbody>
+    {% for task in req.tasks %}
+      <tr>
+        <td>{{ task.id }}</td>
+        <td>{{ task.task_type }}</td>
+        <td><span class="badge {% if task.status == 'success' %}ok{% elif task.status == 'failed' %}danger{% else %}warn{% endif %}">{{ task.status }}</span></td>
+        <td>{{ task.message or '—' }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4">No tasks yet (waiting for approval).</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
